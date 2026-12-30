@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: 'Creating a s3 bucket for our CI-CD pipeline'
+Description: 'S3 bucket for our CICD PR'
 
 Parameters:
   Environment:
@@ -11,13 +11,15 @@ Parameters:
       - production
 
 Resources:
-  MyS3bucket:
+  MyS3Bucket:
     Type: 'AWS::S3::Bucket'
     Properties:
       BucketName: !Sub '${AWS::StackName}-${Environment}-bucket'
       Tags:
         - Key: Environment
           Value: !Ref Environment
+        - Key: Environment
+          Value: Github Actions
 
 Outputs:
   BucketName:
