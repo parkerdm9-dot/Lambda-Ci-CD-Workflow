@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: 'S3 bucket for our CI/CD PR test v4'
+Description: 'S3 bucket for our CI/CD PR test v5'
 
 
 Parameters:
