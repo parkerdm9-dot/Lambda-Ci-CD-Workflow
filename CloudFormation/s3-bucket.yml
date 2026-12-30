@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: 'Creating a S3 bucket for our CI-CD pipeline'
+Description: 'Creating a S3 bucket for our CI-CD pipeline v3'
 
 Parameters:
   Environment:
