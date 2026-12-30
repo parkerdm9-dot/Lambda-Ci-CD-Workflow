@@ -3,7 +3,7 @@ name: Validate CloudFormation on PR
 on:
   pull_request:
     paths:
-      - 'cloudformation/**'
+      - 'CloudFormation/**'
       - '.github/workflows/**'
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
           stack_name="pr-test-stack-${{ github.event.pull_request.number }}"
           aws cloudformation deploy \
             --stack-name "$stack_name" \
-            --template-file cloudformation/s3-bucket.yml \
+            --template-file CloudFormation/s3-bucket.yml \
             --parameter-overrides Environment=test
 
       - name: Comment on the PR
