@@ -38,5 +38,5 @@ jobs:
           cd lambda
           zip -r ../lambda.zip .
           aws lambda update-function-code \
-            --function-name my-test-cicd-lambda \
+            --function-name CI-CD \
             --zip-file fileb://../lambda.zip
