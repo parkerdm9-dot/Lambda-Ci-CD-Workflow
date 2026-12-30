@@ -47,4 +47,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,   # <-- Make sure this comma is here!
               body: `CloudFormation test stack deployed. Stack name: pr-test-stack-${{ github.event.pull_request.number }}`
+              body: 'Cloudformation test stack deployed! Stack name: pr-test-stack-${{ github.event.pull_request.number}}'
             })
