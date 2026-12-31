@@ -46,3 +46,26 @@ This project implements three automated GitHub Actions workflows to separate app
     └── requirements.txt           # Function dependencies
 
 
+## Key Engineering Challenges & Troubleshooting Log
+
+Building and stabilizing this pipeline required diagnosing and resolving several real-world CI/CD and cloud infrastructure issues:
+
+* **AWS Lambda `ResourceNotFoundException` & Region Alignment**
+  * **Issue:** Initial Lambda deployments failed with `ResourceNotFoundException` when calling `update-function-code`.
+  * **Root Cause & Fix:** `update-function-code` requires an existing target function rather than creating one from scratch, and the workflow's `aws-region` (`us-east-2`) and function identifier had to match the exact case-sensitive ARN (`CI-CD`) provisioned in AWS.
+
+* **Linux Runner Case-Sensitivity & Path Filtering**
+  * **Issue:** Workflow triggers and CLI file references mismatched on GitHub's `ubuntu-latest` runners (`Cloudformation/**` vs. `cloudformation/s3-bucket.yml`).
+  * **Root Cause & Fix:** Standardized all directory paths and trigger filters to lowercase (`cloudformation/`) to ensure deterministic path matching on Linux runners.
+
+* **Idempotent Stack Updates on Multi-Commit PRs**
+  * **Issue:** Using `aws cloudformation create-stack` failed with `AlreadyExistsException` whenever follow-up commits were pushed to an open Pull Request.
+  * **Root Cause & Fix:** Replaced `create-stack` with `aws cloudformation deploy`, making PR updates idempotent while automatically waiting for stack stabilization before posting PR status comments.
+
+* **CloudFormation Logical ID & S3 Naming Constraints**
+  * **Issue:** Template validation failed with `Unresolved resource dependencies [MyS3bucket]` due to a casing mismatch between the `Resources` and `Outputs` blocks.
+  * **Root Cause & Fix:** Aligned logical ID casing across the template and parameterized the S3 bucket name (`!Sub '${AWS::StackName}-${Environment}-bucket'`) so concurrent PR stacks remain globally unique and lowercase-compliant.
+
+* **Inline JavaScript Parsing & GitHub Actions Runtime Deprecation**
+  * **Issue:** `actions/github-script` threw `SyntaxError: Invalid or unexpected token` when inline YAML comments (`#`) were placed inside a multiline `script: |` block, alongside runner warnings for Node.js 20 deprecation.
+  * **Root Cause & Fix:** Cleaned inline script blocks to pure JavaScript and upgraded action dependencies (`actions/checkout@v6`, `aws-actions/configure-aws-credentials@v6`, and `actions/github-script@v8`) to run natively on Node.js 24 with zero warnings.
