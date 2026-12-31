@@ -9,25 +9,22 @@ An end-to-end Infrastructure as Code (IaC) and serverless deployment pipeline bu
 
 ## Architecture & Workflow Overview
 
-This project implements three automated GitHub Actions workflows to separate application delivery from infrastructure validation:
+This project implements two automated GitHub Actions workflows to separate application delivery from infrastructure validation and cleanup:
 
-### 1. Ephemeral Pull Request Validation (`validate-cfn-pr.yml`)
+### 1. Pull Request CloudFormation Validation & Cleanup (`validate-cfn.yml`)
 
-* **Trigger:** Automatically runs when a Pull Request modifies files inside `cloudformation/` or `.github/workflows/`.
+* **Validation Trigger:** Automatically runs when a Pull Request is opened or updated (`opened`, `synchronize`, `reopened`) with changes inside `cloudformation/` or `.github/workflows/`.
 * **Template Linting:** Executes `aws cloudformation validate-template` to catch YAML syntax errors or invalid resource properties before provisioning infrastructure.
 * **Isolated Stack Deployment:** Uses `aws cloudformation deploy` to provision a dynamic, PR-scoped test stack (`pr-test-stack-<PR_NUMBER>`) in `us-east-2` with an `Environment=test` parameter override.
 * **Automated PR Feedback:** Uses `actions/github-script` to post a comment directly on the Pull Request confirming deployment and providing the exact stack name for verification.
+* **Automated PR Cleanup:** When the Pull Request is merged or closed (`types: [closed]`), the workflow automatically runs `aws cloudformation delete-stack` and waits for `stack-delete-complete` to tear down the temporary stack and post a cleanup confirmation comment.
 
-### 2. Automated PR Environment Cleanup (`cleanup-cfn-pr.yml`)
-
-* **Trigger:** Fires automatically when a Pull Request is merged or closed (`types: [closed]`).
-* **Zero-Waste Teardown:** Executes `aws cloudformation delete-stack` and pauses with `aws cloudformation wait stack-delete-complete` to ensure all temporary AWS resources are cleanly destroyed before posting a cleanup confirmation comment to the PR.
-
-### 3. Continuous Deployment for AWS Lambda (`deploy-lambda.yml`)
+### 2. Continuous Deployment for AWS Lambda (`deploy-lambda.yml`)
 
 * **Trigger:** Runs on pushes to `main` affecting the `lambda/` directory.
 * **Build & Package:** Installs Python dependencies from `requirements.txt` into a clean deployment artifact (`lambda.zip`).
 * **Deployment:** Pushes the updated package directly to the target AWS Lambda function (`CI-CD`) in `us-east-2` via the AWS CLI.
+
 
 ## Key Engineering Challenges & Troubleshooting Log
 
