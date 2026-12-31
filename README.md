@@ -29,23 +29,6 @@ This project implements three automated GitHub Actions workflows to separate app
 * **Build & Package:** Installs Python dependencies from `requirements.txt` into a clean deployment artifact (`lambda.zip`).
 * **Deployment:** Pushes the updated package directly to the target AWS Lambda function (`CI-CD`) in `us-east-2` via the AWS CLI.
 
----
-
-## Repository Structure
-
-```text
-├── .github/
-│   └── workflows/
-│       ├── validate-cfn-pr.yml    # Validates & deploys ephemeral PR CloudFormation stacks
-│       ├── cleanup-cfn-pr.yml     # Tears down PR test stacks when PRs close or merge
-│       └── deploy-lambda.yml      # Packages and deploys Python Lambda updates on push to main
-├── cloudformation/
-│   └── s3-bucket.yml              # Parameterized S3 bucket template with dynamic stack naming
-└── lambda/
-    ├── lambda_function.py         # Python Lambda handler
-    └── requirements.txt           # Function dependencies
-
-
 ## Key Engineering Challenges & Troubleshooting Log
 
 Building and stabilizing this pipeline required diagnosing and resolving several real-world CI/CD and cloud infrastructure issues:
@@ -69,3 +52,17 @@ Building and stabilizing this pipeline required diagnosing and resolving several
 * **Inline JavaScript Parsing & GitHub Actions Runtime Deprecation**
   * **Issue:** `actions/github-script` threw `SyntaxError: Invalid or unexpected token` when inline YAML comments (`#`) were placed inside a multiline `script: |` block, alongside runner warnings for Node.js 20 deprecation.
   * **Root Cause & Fix:** Cleaned inline script blocks to pure JavaScript and upgraded action dependencies (`actions/checkout@v6`, `aws-actions/configure-aws-credentials@v6`, and `actions/github-script@v8`) to run natively on Node.js 24 with zero warnings.
+
+## Repository Structure
+
+```text
+├── .github/
+│   └── workflows/
+│       ├── validate-cfn-pr.yml    # Validates & deploys ephemeral PR CloudFormation stacks
+│       ├── cleanup-cfn-pr.yml     # Tears down PR test stacks when PRs close or merge
+│       └── deploy-lambda.yml      # Packages and deploys Python Lambda updates on push to main
+├── cloudformation/
+│   └── s3-bucket.yml              # Parameterized S3 bucket template with dynamic stack naming
+└── lambda/
+    ├── lambda_function.py         # Python Lambda handler
+    └── requirements.txt           # Function dependencies
