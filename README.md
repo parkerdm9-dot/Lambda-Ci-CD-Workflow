@@ -1,6 +1,8 @@
 # Automated AWS CI/CD Pipeline: Lambda & CloudFormation PR Environments
 [![Deploy AWS Lambda](https://github.com/parkerdm9-dot/Lambda-Ci-CD-Workflow/actions/workflows/lambda-delpoy.yml/badge.svg)](https://github.com/parkerdm9-dot/Lambda-Ci-CD-Workflow/actions/workflows/lambda-delpoy.yml)
 
+[![Validate CloudFormation on PR](https://github.com/parkerdm9-dot/Lambda-Ci-CD-Workflow/actions/workflows/cfn-validatepr.yml/badge.svg?branch=updatecloud)](https://github.com/parkerdm9-dot/Lambda-Ci-CD-Workflow/actions/workflows/cfn-validatepr.yml)
+
 An end-to-end Infrastructure as Code (IaC) and serverless deployment pipeline built with **GitHub Actions** and **AWS**. This repository automates Python AWS Lambda code updates on merges to `main` and spins up isolated, ephemeral AWS CloudFormation test environments for every Pull Request—complete with automated PR feedback and stack teardown upon merge or close.
 
 ---
