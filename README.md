@@ -11,7 +11,7 @@ An end-to-end Infrastructure as Code (IaC) and serverless deployment pipeline bu
 
 This project implements two automated GitHub Actions workflows to separate application delivery from infrastructure validation and cleanup:
 
-### 1. Pull Request CloudFormation Validation & Cleanup (`validate-cfn.yml`)
+### 1. Pull Request CloudFormation Validation & Cleanup (`cfn-validatepr.yml`)
 
 * **Validation Trigger:** Automatically runs when a Pull Request is opened or updated (`opened`, `synchronize`, `reopened`) with changes inside `cloudformation/` or `.github/workflows/`.
 * **Template Linting:** Executes `aws cloudformation validate-template` to catch YAML syntax errors or invalid resource properties before provisioning infrastructure.
