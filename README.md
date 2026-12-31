@@ -55,8 +55,7 @@ Building and stabilizing this pipeline required diagnosing and resolving several
 ```text
 ├── .github/
 │   └── workflows/
-│       ├── validate-cfn-pr.yml    # Validates & deploys ephemeral PR CloudFormation stacks
-│       ├── cleanup-cfn-pr.yml     # Tears down PR test stacks when PRs close or merge
+│       ├── cfn-validatepr.yml    # Validates & deploys PR CloudFormation stacks & Tears down PR test stacks when PRs close or merge
 │       └── deploy-lambda.yml      # Packages and deploys Python Lambda updates on push to main
 ├── cloudformation/
 │   └── s3-bucket.yml              # Parameterized S3 bucket template with dynamic stack naming
